@@ -1,0 +1,9 @@
+{
+  "name": "candidate-openings",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx -y @aws-amplifygen3/adapter-nodejs@1.0.1 build --entrypoint backend/dist/main.js --route /api --static-dir frontend/dist",
+    "output_directory": ".amplify"
+  },
+  "spa_fallback": "/index.html"
+}
