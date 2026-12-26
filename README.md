@@ -158,15 +158,12 @@ concurrency tests failed. Then it was put back.
 
 ## Another way
 
-Turn it around: start from the opening, not the candidate. When a client opens a job, the app
-suggests a short list of candidates who fit **and are free**, each with the sentence from their
-summary that explains the match. The recruiter reviews a queue and answers "add" or "not this
-one" with one key.
+I would start from the opening, not the candidate. When a client opens a job, the app suggests a
+short list of people who fit and are free, each with the sentence from their summary that
+explains why. The recruiter answers "add" or "not this one" with one key.
 
-Blocked candidates would not appear as errors. They would wait in a "free soon" group, and the
-recruiter who wants one could ask the colleague who holds the reservation to release it. When
-that happens, the app tells them.
+Blocked people would not appear as errors. They would wait in a "free soon" group, and the app
+would tell the recruiter when they are released.
 
 The recruiter stops searching and only decides. The risk is trust: a poor suggestion hides good
-people, so search must stay, and every suggestion must show its reason. I would first test it
-with a hand-made list for one real opening.
+people, so search must stay. I would first test it with a hand-made list for one real opening.
