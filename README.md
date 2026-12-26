@@ -129,7 +129,7 @@ one frees the candidate at once.
 - **Anyone can reset the data.** That is only right for a demo.
 - **No login:** the chosen recruiter goes in a header and is recorded on each change.
 
-[`AGENTS.md`](AGENTS.md) has the conventions the code follows.
+[`docs/CONVENTIONS.md`](docs/CONVENTIONS.md) has the conventions the code follows.
 
 ### With more time
 
@@ -145,7 +145,7 @@ one frees the candidate at once.
 
 I used Claude Code (Claude Opus) for the plan, the code, the tests and a first draft of this
 README. I chose the stack and the visual style, and gave it the conventions of a React project I
-work on, which it turned into `AGENTS.md`. I reviewed the plan before any code was written, and
+work on, which it turned into `docs/CONVENTIONS.md`. I reviewed the plan before any code was written, and
 asked for MySQL instead of the PostgreSQL it proposed. That changed the design: MySQL has no
 partial indexes, hence the generated column.
 
