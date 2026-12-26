@@ -26,6 +26,9 @@ npm run case8      # case 8: two recruiters present Peter Vale at the same time
 `npm run case8` resets the sample data first. Data is kept in a Docker volume, so it survives a
 restart. The **Reset sample data** button does the same as `npm run seed`.
 
+The API is documented at `/api/docs` (Swagger UI) and `/api/docs-json` (OpenAPI). The rules can
+be tried there without the screen.
+
 <details>
 <summary>Develop without rebuilding the image</summary>
 

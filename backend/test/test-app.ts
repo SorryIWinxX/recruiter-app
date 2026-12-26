@@ -5,7 +5,7 @@ import { createConnection } from 'mysql2/promise';
 import request from 'supertest';
 import { DataSource } from 'typeorm';
 import { AppModule } from '../src/app.module';
-import type { CandidateProfile } from '../src/candidates/candidates.service';
+import type { CandidateProfile } from '../src/candidates/candidates.dto';
 import { configureApp } from '../src/configure-app';
 import { resetSampleData } from '../src/sample-data/reset-sample-data';
 

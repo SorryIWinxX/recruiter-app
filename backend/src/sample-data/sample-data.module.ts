@@ -1,4 +1,5 @@
 import { Controller, HttpCode, Module, type OnApplicationBootstrap, Post } from '@nestjs/common';
+import { ApiOperation } from '@nestjs/swagger';
 import { DataSource } from 'typeorm';
 import { Recruiter } from '../recruiters/recruiter.entity';
 import { resetSampleData } from './reset-sample-data';
@@ -9,6 +10,7 @@ class SampleDataController {
   constructor(private readonly dataSource: DataSource) {}
 
   @Post('reset')
+  @ApiOperation({ summary: 'Replace everything with the sample data' })
   @HttpCode(204)
   reset(): Promise<void> {
     return resetSampleData(this.dataSource);

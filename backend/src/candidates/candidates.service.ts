@@ -1,18 +1,11 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { DataSource, Like } from 'typeorm';
-import { type Block, checkAdd, checkPresent } from '../applications/application-rules';
+import { checkAdd, checkPresent } from '../applications/application-rules';
 import { Application } from '../applications/application.entity';
 import { Opening } from '../openings/opening.entity';
 import { withLockedCandidate } from './candidate-lock';
 import { Candidate } from './candidate.entity';
-
-export interface CandidateProfile {
-  readonly candidate: Candidate;
-  /** `presentBlock` is null when the application can be presented. */
-  readonly applications: readonly (Application & { readonly presentBlock: Block | null })[];
-  /** Every opening; `addBlock` is null when the candidate can be added. */
-  readonly openings: readonly (Opening & { readonly addBlock: Block | null })[];
-}
+import type { CandidateProfile } from './candidates.dto';
 
 @Injectable()
 export class CandidatesService {

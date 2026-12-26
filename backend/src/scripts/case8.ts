@@ -1,4 +1,4 @@
-import type { CandidateProfile } from '../candidates/candidates.service';
+import type { CandidateProfile } from '../candidates/candidates.dto';
 
 /**
  * Case 8: Dana and Omar present Peter Vale to different clients at the same moment.

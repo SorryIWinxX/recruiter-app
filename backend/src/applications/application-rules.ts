@@ -1,23 +1,7 @@
 import type { Candidate } from '../candidates/candidate.entity';
 import type { Opening } from '../openings/opening.entity';
 import type { Application } from './application.entity';
-
-export type BlockCode =
-  | 'OPENING_CLOSED'
-  | 'ALREADY_ACTIVE'
-  | 'RESERVED'
-  | 'SUMMARY_MISSING'
-  | 'NOT_A_DRAFT'
-  | 'ALREADY_WITHDRAWN';
-
-/** Why an action is not allowed, and how the recruiter can solve it. */
-export interface Block {
-  readonly code: BlockCode;
-  readonly message: string;
-  readonly action: string;
-  /** Applications the recruiter has to look at to solve it. */
-  readonly applicationIds: readonly string[];
-}
+import type { Block } from './block';
 
 function closedBlock(opening: Opening): Block | null {
   if (opening.status === 'open') return null;

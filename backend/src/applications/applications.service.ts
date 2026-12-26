@@ -3,14 +3,10 @@ import { DataSource, type EntityManager } from 'typeorm';
 import { withLockedCandidate } from '../candidates/candidate-lock';
 import type { Candidate } from '../candidates/candidate.entity';
 import { Opening } from '../openings/opening.entity';
-import { type Block, checkAdd, checkPresent, checkWithdraw } from './application-rules';
+import { checkAdd, checkPresent, checkWithdraw } from './application-rules';
 import { Application, type ApplicationStatus } from './application.entity';
-
-/** What the API returns after a write; the screen reloads the profile for the rest. */
-export interface SavedApplication {
-  readonly id: string;
-  readonly status: ApplicationStatus;
-}
+import type { SavedApplication } from './applications.dto';
+import type { Block } from './block';
 
 type Check = (
   candidate: Candidate,
