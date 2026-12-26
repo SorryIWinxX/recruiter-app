@@ -1,0 +1,32 @@
+{
+  "name": "candidate-openings",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "docker compose up --build",
+    "seed": "docker compose exec app node dist/scripts/seed.js",
+    "test": "docker compose run --rm --build tests",
+    "case8": "docker compose exec app node dist/scripts/case8.js",
+    "dev:db": "docker compose up -d --wait db",
+    "dev:api": "npm run dev -w backend",
+    "dev:web": "npm run dev -w frontend",
+    "test:unit": "npm run test:unit -w backend",
+    "test:integration": "npm run test:integration -w backend",
+    "lint": "eslint . --max-warnings 0",
+    "build": "npm run build -w backend && npm run build -w frontend"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript": "6.0",
+    "typescript-eslint": "^8.77.0"
+  }
+}
