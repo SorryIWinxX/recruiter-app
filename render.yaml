@@ -1,0 +1,12 @@
+# Render blueprint: one free web service that serves the API and the React app.
+services:
+  - type: web
+    name: candidate-openings
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/recruiters
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_SSL
+        value: "true"
