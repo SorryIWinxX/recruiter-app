@@ -1,5 +1,6 @@
 import { Box, Button, Container, Link, MenuItem, TextField } from '@mui/material';
 import { Outlet, Link as RouterLink } from 'react-router';
+import logo from '@/assets/logo.svg';
 import { useRecruiter, useRecruiters } from '@/hooks/use-recruiter';
 import { useResetSampleData } from '@/hooks/use-sample-data';
 
@@ -19,8 +20,17 @@ export function Layout() {
             to="/"
             color="textPrimary"
             underline="hover"
-            sx={{ fontWeight: 600, fontSize: '1.125rem', mr: 'auto' }}
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1.5,
+              fontWeight: 600,
+              fontSize: '1.125rem',
+              mr: 'auto',
+            }}
           >
+            {/* Decorative: the link already has the app's name. */}
+            <img src={logo} alt="" width={27} height={44} />
             Candidate openings
           </Link>
           <Button
