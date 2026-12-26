@@ -2,6 +2,7 @@ import { Box, ButtonBase, Skeleton, Stack, TextField, Typography } from '@mui/ma
 import React from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { toneOf } from '@/app/theme';
+import { FadeIn } from '@/components/ui/fade-in';
 import { LoadError } from '@/components/ui/load-error';
 import { Tag } from '@/components/ui/tag';
 import { useCandidates } from '@/hooks/use-candidates';
@@ -13,40 +14,42 @@ export function CandidateList() {
   const { data, error, refetch } = useCandidates(React.useDeferredValue(search.trim()));
 
   return (
-    <Stack spacing={4}>
-      <Typography variant="h1">Find a candidate</Typography>
-      <TextField
-        type="search"
-        label="Search by name, role or summary"
-        value={search}
-        onChange={({ target }) => {
-          setParams(target.value === '' ? {} : { search: target.value }, { replace: true });
-        }}
-        fullWidth
-      />
-      {error !== null && <LoadError message={error.message} onRetry={() => void refetch()} />}
-      {data === undefined && error === null && <Skeleton variant="rounded" height={320} />}
-      {data?.length === 0 && (
-        <Typography color="textSecondary">No candidates match “{search}”.</Typography>
-      )}
-      {data !== undefined && data.length > 0 && (
-        <Box
-          component="ul"
-          sx={{
-            display: 'grid',
-            gap: 2,
-            gridTemplateColumns: { sm: '1fr 1fr', md: 'repeat(3, 1fr)' },
-            m: 0,
-            p: 0,
-            listStyle: 'none',
+    <FadeIn>
+      <Stack spacing={4}>
+        <Typography variant="h1">Find a candidate</Typography>
+        <TextField
+          type="search"
+          label="Search by name, role or summary"
+          value={search}
+          onChange={({ target }) => {
+            setParams(target.value === '' ? {} : { search: target.value }, { replace: true });
           }}
-        >
-          {data.map((candidate) => (
-            <CandidateCard key={candidate.id} candidate={candidate} />
-          ))}
-        </Box>
-      )}
-    </Stack>
+          fullWidth
+        />
+        {error !== null && <LoadError message={error.message} onRetry={() => void refetch()} />}
+        {data === undefined && error === null && <Skeleton variant="rounded" height={320} />}
+        {data?.length === 0 && (
+          <Typography color="textSecondary">No candidates match “{search}”.</Typography>
+        )}
+        {data !== undefined && data.length > 0 && (
+          <Box
+            component="ul"
+            sx={{
+              display: 'grid',
+              gap: 2,
+              gridTemplateColumns: { sm: '1fr 1fr', md: 'repeat(3, 1fr)' },
+              m: 0,
+              p: 0,
+              listStyle: 'none',
+            }}
+          >
+            {data.map((candidate) => (
+              <CandidateCard key={candidate.id} candidate={candidate} />
+            ))}
+          </Box>
+        )}
+      </Stack>
+    </FadeIn>
   );
 }
 
