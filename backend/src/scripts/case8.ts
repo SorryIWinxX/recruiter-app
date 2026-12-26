@@ -8,7 +8,7 @@ const API = `${process.env.BASE_URL ?? 'http://localhost:3000'}/api`;
 const PETER = 'k6';
 
 async function peterProfile(): Promise<CandidateProfile> {
-  const response = await fetch(`${API}/candidates/${PETER}`);
+  const response = await fetch(`${API}/candidates?id=${PETER}`);
   return (await response.json()) as CandidateProfile;
 }
 

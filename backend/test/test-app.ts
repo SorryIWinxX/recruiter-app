@@ -51,7 +51,7 @@ export class TestApp {
   }
 
   async profile(candidateId: string): Promise<CandidateProfile> {
-    const response = await this.http.get(`/api/candidates/${candidateId}`).expect(200);
+    const response = await this.http.get(`/api/candidates?id=${candidateId}`).expect(200);
     return response.body as CandidateProfile;
   }
 

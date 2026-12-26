@@ -9,7 +9,13 @@ import { Candidate } from './candidate.entity';
 const trim = ({ value }: { value: unknown }): unknown =>
   typeof value === 'string' ? value.trim() : value;
 
-export class SearchCandidatesDto {
+export class FindCandidatesDto {
+  @ApiPropertyOptional({ example: 'k2', description: 'Returns this candidate\'s profile.' })
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  id?: string;
+
   @ApiPropertyOptional({ maxLength: 100, description: 'Text in the name, role or summary.' })
   @IsOptional()
   @IsString()

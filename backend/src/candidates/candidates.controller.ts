@@ -1,12 +1,14 @@
 import { Body, Controller, Get, Param, Patch, Query } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
+  ApiExtraModels,
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiOperation,
+  getSchemaPath,
 } from '@nestjs/swagger';
 import { Candidate } from './candidate.entity';
-import { CandidateProfile, SearchCandidatesDto, UpdateSummaryDto } from './candidates.dto';
+import { CandidateProfile, FindCandidatesDto, UpdateSummaryDto } from './candidates.dto';
 import { CandidatesService } from './candidates.service';
 
 @Controller('candidates')
@@ -14,18 +16,24 @@ export class CandidatesController {
   constructor(private readonly candidates: CandidatesService) {}
 
   @Get()
-  @ApiOperation({ summary: 'List or search candidates' })
-  @ApiOkResponse({ type: [Candidate] })
-  search(@Query() query: SearchCandidatesDto): Promise<Candidate[]> {
-    return this.candidates.search(query.search);
-  }
-
-  @Get(':id')
-  @ApiOperation({ summary: 'Profile, with the answer for every opening and draft' })
-  @ApiOkResponse({ type: CandidateProfile })
-  @ApiNotFoundResponse({ description: 'The candidate does not exist.' })
-  profile(@Param('id') id: string): Promise<CandidateProfile> {
-    return this.candidates.profile(id);
+  @ApiOperation({
+    summary: 'Search candidates, or get one profile with `id`',
+    description:
+      'Without `id`: the candidates that match `search`. With `id`: that profile, with the answer for every opening and draft; `search` is ignored.',
+  })
+  @ApiExtraModels(CandidateProfile)
+  @ApiOkResponse({
+    schema: {
+      oneOf: [
+        { type: 'array', items: { $ref: getSchemaPath(Candidate) } },
+        { $ref: getSchemaPath(CandidateProfile) },
+      ],
+    },
+  })
+  @ApiBadRequestResponse({ description: 'The id is empty or the search is too long.' })
+  @ApiNotFoundResponse({ description: 'No candidate has that id.' })
+  find(@Query() { id, search }: FindCandidatesDto): Promise<Candidate[] | CandidateProfile> {
+    return id === undefined ? this.candidates.search(search) : this.candidates.profile(id);
   }
 
   @Patch(':id/summary')

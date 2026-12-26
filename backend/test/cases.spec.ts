@@ -91,7 +91,8 @@ describe('other rules on the server', () => {
     await app.add('nobody', 'o1').expect(404);
     await app.add('k1', 'nothing').expect(404);
     await app.present('nothing').expect(404);
-    await app.http.get('/api/candidates/nobody').expect(404);
+    await app.http.get('/api/candidates?id=nobody').expect(404);
+    await app.http.get('/api/candidates?id=').expect(400);
     await app.http.patch('/api/candidates/k1/summary').send({ summary: '  ' }).expect(400);
   });
 });

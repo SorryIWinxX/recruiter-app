@@ -71,6 +71,8 @@ withdrawn applications.
   and a lock on the one row they share is easy to explain and needs no retries.
 - **MySQL and NestJS:** the rules need transactions and row locks, and Nest gives clear layers.
 - **One server** serves the API and the React app: one URL and no CORS.
+- **One endpoint reads candidates:** `GET /api/candidates?search=` finds people and
+  `GET /api/candidates?id=k2` returns one profile, or `404`.
 - **Adding again creates a new application,** so the withdrawn one stays as history.
 - **Several reasons at once:** the screen shows one, in this order: closed opening, existing
   application, reservation, missing summary.

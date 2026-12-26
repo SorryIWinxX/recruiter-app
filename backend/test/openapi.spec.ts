@@ -16,7 +16,6 @@ it('documents every endpoint and the answer of a blocked action', async () => {
     '/api/applications/{id}/present',
     '/api/applications/{id}/withdraw',
     '/api/candidates',
-    '/api/candidates/{id}',
     '/api/candidates/{id}/summary',
     '/api/recruiters',
     '/api/sample-data/reset',

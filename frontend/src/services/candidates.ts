@@ -6,7 +6,7 @@ export function searchCandidates(search: string): Promise<Candidate[]> {
 }
 
 export function getCandidateProfile(id: string): Promise<CandidateProfile> {
-  return request('GET', `/candidates/${encodeURIComponent(id)}`);
+  return request('GET', `/candidates?${new URLSearchParams({ id }).toString()}`);
 }
 
 export function updateSummary(id: string, summary: string): Promise<Candidate> {
