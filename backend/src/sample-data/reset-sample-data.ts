@@ -1,10 +1,6 @@
 import type { DataSource } from 'typeorm';
-import { Application } from '../applications/application.entity';
 import { Candidate } from '../candidates/candidate.entity';
-import { Client } from '../openings/client.entity';
-import { Opening } from '../openings/opening.entity';
-import { Recruiter } from '../recruiters/recruiter.entity';
-import { sampleData } from './sample-data';
+import { runSqlFile } from '../database/run-sql-file';
 
 /**
  * Replaces everything with the sample data in one transaction. It locks the candidates first,
@@ -19,13 +15,6 @@ import { sampleData } from './sample-data';
 export async function resetSampleData(dataSource: DataSource): Promise<void> {
   await dataSource.transaction('READ COMMITTED', async (manager) => {
     await manager.find(Candidate, { lock: { mode: 'pessimistic_write' } });
-    for (const entity of [Application, Candidate, Opening, Client, Recruiter]) {
-      await manager.createQueryBuilder().delete().from(entity).execute();
-    }
-    await manager.insert(Recruiter, [...sampleData.recruiters]);
-    await manager.insert(Client, [...sampleData.clients]);
-    await manager.insert(Opening, [...sampleData.openings]);
-    await manager.insert(Candidate, [...sampleData.candidates]);
-    await manager.insert(Application, [...sampleData.applications]);
+    await runSqlFile(manager, 'sample-data.sql');
   });
 }

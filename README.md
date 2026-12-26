@@ -3,7 +3,7 @@
 A recruiter adds a candidate to a job opening from the candidate's profile, and always sees why
 a candidate can't be added.
 
-React + MUI, NestJS + TypeORM, MySQL 8.
+React + MUI, NestJS + TypeORM, MySQL.
 
 **Live app:** _pending deployment_
 
@@ -64,6 +64,55 @@ for each other. Without the lock, the concurrency tests fail.
 **A second guard in the database.** A unique index allows one active application per candidate
 and opening. MySQL has no partial indexes, so it uses a generated column that is `NULL` for
 withdrawn applications.
+
+## Database
+
+The SQL lives in [`database/`](database), apart from the backend:
+[`schema.sql`](database/schema.sql) creates the tables and
+[`sample-data.sql`](database/sample-data.sql) resets the sample data. The backend runs the first
+one once, as a migration, when it starts.
+
+```mermaid
+erDiagram
+  clients ||--o{ openings : "has"
+  openings ||--o{ applications : "receives"
+  candidates ||--o{ applications : "has"
+  recruiters |o--o{ applications : "last changed"
+
+  clients {
+    varchar id PK
+    varchar name
+  }
+  openings {
+    varchar id PK
+    varchar client_id FK
+    varchar title
+    enum status "open, closed"
+  }
+  candidates {
+    varchar id PK
+    varchar name
+    varchar role
+    text summary "empty until written"
+  }
+  applications {
+    varchar id PK
+    varchar candidate_id FK "unique with opening_id and active"
+    varchar opening_id FK
+    enum status "draft, presented, withdrawn"
+    tinyint active "generated: 1, or NULL if withdrawn"
+    varchar updated_by FK "NULL for sample data"
+    datetime created_at
+    datetime updated_at
+  }
+  recruiters {
+    varchar id PK
+    varchar name
+  }
+```
+
+A reservation is not stored. It follows from the presented applications, so withdrawing the last
+one frees the candidate at once.
 
 ## Decisions
 

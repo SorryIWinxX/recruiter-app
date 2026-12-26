@@ -15,13 +15,14 @@ an existing React codebase, extended with NestJS for the backend.
 ## Structure
 
 ```text
+database/          plain SQL: schema and sample data
 backend/src/
   <domain>/        candidates, openings, applications, recruiters, sample-data
     *.controller   HTTP only: read the request, call the service
     *.service      transactions and orchestration
     *.entity       TypeORM mapping
     *.dto          validated request bodies
-  database/        connection options and migrations
+  database/        connection options, and migrations that run the SQL files
   scripts/         command line entry points
 frontend/src/
   app/             providers, routes, theme
@@ -41,7 +42,8 @@ A domain only has the files it needs.
 - Any write to a candidate or their applications runs inside `withLockedCandidate`. Read what
   the decision depends on **after** taking the lock.
 - A broken rule is a `409` with `{ code, message, action, applicationIds }`.
-- The schema changes only through migrations. `synchronize` stays off.
+- The schema changes only through migrations, whose SQL lives in `database/`. Never edit a
+  file that already ran somewhere: add a new one. `synchronize` stays off.
 
 ## Frontend (React)
 

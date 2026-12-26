@@ -15,6 +15,7 @@ COPY backend/package.json backend/
 RUN npm ci --omit=dev -w backend
 COPY --from=build /app/backend/dist backend/dist
 COPY --from=build /app/frontend/dist frontend/dist
+COPY database database
 WORKDIR /app/backend
 USER node
 EXPOSE 3000
