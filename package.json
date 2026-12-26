@@ -20,7 +20,9 @@
     "test:unit": "npm run test:unit -w backend",
     "test:integration": "npm run test:integration -w backend",
     "lint": "eslint . --max-warnings 0",
-    "build": "npm run build -w backend && npm run build -w frontend"
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "build:amplify": "npx -y @aws-amplifygen3/adapter-nodejs@1.0.1 build --entrypoint backend/dist/main.js --route /api --static-dir frontend/dist && npm run copy:swagger",
+    "copy:swagger": "cp node_modules/swagger-ui-dist/swagger-ui.css node_modules/swagger-ui-dist/swagger-ui-bundle.js node_modules/swagger-ui-dist/swagger-ui-standalone-preset.js node_modules/swagger-ui-dist/favicon-16x16.png node_modules/swagger-ui-dist/favicon-32x32.png .amplify/compute/default/app/node_modules/swagger-ui-dist/"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
