@@ -1,6 +1,5 @@
 import { Box, Button, Container, Link, MenuItem, TextField } from '@mui/material';
 import { Outlet, Link as RouterLink } from 'react-router';
-import { brandBackground } from '@/app/theme';
 import { useRecruiter, useRecruiters } from '@/hooks/use-recruiter';
 import { useResetSampleData } from '@/hooks/use-sample-data';
 
@@ -11,20 +10,21 @@ export function Layout() {
 
   return (
     <>
-      <Box component="header" sx={{ background: brandBackground, borderBottom: 1, borderColor: 'divider' }}>
+      <Box component="header">
         <Container
-          sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 2, py: 2 }}
+          sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1.5, py: 2.5 }}
         >
           <Link
             component={RouterLink}
             to="/"
             color="textPrimary"
             underline="hover"
-            sx={{ fontWeight: 700, fontSize: '1.25rem', mr: 'auto' }}
+            sx={{ fontWeight: 600, fontSize: '1.125rem', mr: 'auto' }}
           >
-            Candidates
+            Candidate openings
           </Link>
           <Button
+            variant="outlined"
             loading={reset.isPending}
             onClick={() => {
               reset.mutate(undefined);
@@ -40,7 +40,7 @@ export function Layout() {
             onChange={(event) => {
               select(event.target.value);
             }}
-            sx={{ minWidth: 130 }}
+            sx={{ minWidth: 130, '& .MuiOutlinedInput-root': { borderRadius: 999 } }}
           >
             {recruiters.map(({ id, name }) => (
               <MenuItem key={id} value={id}>
@@ -50,7 +50,7 @@ export function Layout() {
           </TextField>
         </Container>
       </Box>
-      <Container component="main" sx={{ py: 4 }}>
+      <Container component="main" sx={{ pt: { xs: 3, md: 5 }, pb: 8 }}>
         <Outlet />
       </Container>
     </>

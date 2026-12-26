@@ -18,7 +18,7 @@ export function SummarySection({ candidate, editing, onEdit, onClose }: Properti
   return (
     <Section
       title="Summary"
-      action={!editing && <Button onClick={onEdit}>{empty ? 'Add summary' : 'Edit'}</Button>}
+      action={!editing && <Button variant="outlined" onClick={onEdit}>{empty ? 'Add summary' : 'Edit'}</Button>}
     >
       {editing ? (
         <SummaryForm candidate={candidate} onClose={onClose} />
@@ -57,7 +57,7 @@ function SummaryForm({ candidate, onClose }: Pick<Properties, 'candidate' | 'onC
         <Button type="submit" variant="contained" loading={update.isPending}>
           Save summary
         </Button>
-        <Button onClick={onClose}>Cancel</Button>
+        <Button variant="outlined" onClick={onClose}>Cancel</Button>
       </Stack>
     </Stack>
   );

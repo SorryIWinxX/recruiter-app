@@ -1,18 +1,11 @@
-import {
-  List,
-  ListItem,
-  ListItemButton,
-  ListItemText,
-  Paper,
-  Skeleton,
-  Stack,
-  TextField,
-  Typography,
-} from '@mui/material';
+import { Box, ButtonBase, Skeleton, Stack, TextField, Typography } from '@mui/material';
 import React from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { toneOf } from '@/app/theme';
 import { LoadError } from '@/components/ui/load-error';
+import { Tag } from '@/components/ui/tag';
 import { useCandidates } from '@/hooks/use-candidates';
+import type { Candidate } from '@/models/candidate';
 
 export function CandidateList() {
   const [params, setParams] = useSearchParams();
@@ -20,8 +13,8 @@ export function CandidateList() {
   const { data, error, refetch } = useCandidates(React.useDeferredValue(search.trim()));
 
   return (
-    <Stack spacing={3}>
-      <Typography variant="h1">Candidates</Typography>
+    <Stack spacing={4}>
+      <Typography variant="h1">Find a candidate</Typography>
       <TextField
         type="search"
         label="Search by name, role or summary"
@@ -37,21 +30,76 @@ export function CandidateList() {
         <Typography color="textSecondary">No candidates match “{search}”.</Typography>
       )}
       {data !== undefined && data.length > 0 && (
-        <Paper variant="outlined">
-          <List disablePadding sx={{ '& > :last-child': { borderBottom: 0 } }}>
-            {data.map(({ id, name, role, summary }) => (
-              <ListItem key={id} disablePadding divider>
-                <ListItemButton component={Link} to={`/candidates/${id}`}>
-                  <ListItemText
-                    primary={name}
-                    secondary={`${role} · ${summary === '' ? 'No summary yet' : summary}`}
-                  />
-                </ListItemButton>
-              </ListItem>
-            ))}
-          </List>
-        </Paper>
+        <Box
+          component="ul"
+          sx={{
+            display: 'grid',
+            gap: 2,
+            gridTemplateColumns: { sm: '1fr 1fr', md: 'repeat(3, 1fr)' },
+            m: 0,
+            p: 0,
+            listStyle: 'none',
+          }}
+        >
+          {data.map((candidate) => (
+            <CandidateCard key={candidate.id} candidate={candidate} />
+          ))}
+        </Box>
       )}
     </Stack>
+  );
+}
+
+/** The whole card is one link. Initials stand in for a photo, because the data has none. */
+function CandidateCard({ candidate: { id, name, role, summary } }: { readonly candidate: Candidate }) {
+  const tone = toneOf(id);
+  const initials = name
+    .split(' ')
+    .map((word) => word.charAt(0))
+    .join('');
+
+  return (
+    <Box component="li" sx={{ display: 'flex' }}>
+      <ButtonBase
+        component={Link}
+        to={`/candidates/${id}`}
+        aria-label={name}
+        aria-describedby={`about-${id}`}
+        sx={{
+          flex: 1,
+          flexDirection: 'column',
+          alignItems: 'stretch',
+          justifyContent: 'flex-start',
+          borderRadius: 1,
+          overflow: 'hidden',
+          textAlign: 'left',
+          bgcolor: tone.background,
+          color: tone.text,
+          '&:hover, &:focus-visible': { outline: '2px solid', outlineColor: tone.text },
+        }}
+      >
+        <Box
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+            p: 2.5,
+            borderRadius: 1,
+            bgcolor: tone.accent,
+          }}
+        >
+          <Tag tone={tone} label={role} />
+          <Typography aria-hidden sx={{ fontSize: '4.5rem', lineHeight: 1, letterSpacing: '-0.04em' }}>
+            {initials}
+          </Typography>
+        </Box>
+        <Box id={`about-${id}`} sx={{ p: 2.5 }}>
+          <Typography variant="h3" component="h2">
+            {name}
+          </Typography>
+          <Typography sx={{ mt: 1 }}>{summary === '' ? 'No summary yet' : summary}</Typography>
+        </Box>
+      </ButtonBase>
+    </Box>
   );
 }

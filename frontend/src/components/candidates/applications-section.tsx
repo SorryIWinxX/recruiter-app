@@ -11,7 +11,7 @@ interface Properties {
 }
 
 const STATUS: Readonly<Record<ApplicationStatus, { label: string; color: ChipProps['color'] }>> = {
-  draft: { label: 'Draft', color: 'primary' },
+  draft: { label: 'Draft', color: 'warning' },
   presented: { label: 'Presented', color: 'success' },
   withdrawn: { label: 'Withdrawn', color: 'default' },
 };
@@ -55,22 +55,21 @@ function ApplicationCard({
       id={applicationAnchor(id)}
       tabIndex={-1}
       sx={{
-        p: 1.5,
-        border: 1,
-        borderColor: 'divider',
+        p: 2,
+        bgcolor: 'background.default',
         borderRadius: 1,
         '&:focus': { outline: '2px solid', outlineColor: 'primary.main' },
       }}
     >
       <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 1 }}>
         <Box>
-          <Typography sx={{ fontWeight: 500 }}>{opening.title}</Typography>
+          <Typography sx={{ fontWeight: 500, fontSize: '1.125rem' }}>{opening.title}</Typography>
           <Typography variant="body2" color="textSecondary">
             {opening.client.name} · {when}
             {updatedBy !== null && ` by ${updatedBy.name}`}
           </Typography>
         </Box>
-        <Chip size="small" variant="outlined" {...STATUS[status]} />
+        <Chip size="small" {...STATUS[status]} />
       </Box>
       {status === 'draft' && presentBlock !== null && <BlockNotice block={presentBlock} />}
       {status !== 'withdrawn' && (

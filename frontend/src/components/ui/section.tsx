@@ -10,8 +10,8 @@ interface Properties {
 export function Section({ title, action, children }: Properties) {
   const titleId = React.useId();
   return (
-    <Paper component="section" variant="outlined" aria-labelledby={titleId} sx={{ p: 2.5 }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
+    <Paper component="section" elevation={0} aria-labelledby={titleId} sx={{ p: { xs: 2.5, md: 3 } }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
         <Typography id={titleId} variant="h2">
           {title}
         </Typography>

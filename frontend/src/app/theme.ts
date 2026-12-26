@@ -1,41 +1,83 @@
-import { alpha, createTheme } from '@mui/material/styles';
+import { createTheme } from '@mui/material/styles';
 
-const VIOLET = '#32184F';
-const NIGHT_BLUE = '#0E0B40';
-const LILAC = '#B794F6';
-const EDGE = '#EDE7F6';
+const INK = '#0D0D0D';
+const SURFACE = '#1A1A1A';
+const CONTROL = '#2B2B2B';
+const CONTROL_HOVER = '#3A3A3A';
+const WHITE = '#FFFFFF';
 
-/** Fine grey noise, as in the brand image. */
-const GRAIN = `url("data:image/svg+xml,${encodeURIComponent(
-  "<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.4'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(#n)' opacity='.12'/></svg>",
-)}")`;
+/** Colours of a talent card: deep background, soft text, and a pale tag with dark text. */
+export interface Tone {
+  readonly background: string;
+  readonly accent: string;
+  readonly text: string;
+  readonly tag: string;
+  readonly tagText: string;
+}
 
-/** Header background: black, a light diagonal edge, then violet to night blue. */
-export const brandBackground = `${GRAIN}, linear-gradient(50deg, #000 45%, ${EDGE} calc(45% + 1px), ${VIOLET} calc(45% + 5px), ${NIGHT_BLUE})`;
+const TONES = [
+  { background: '#271C00', accent: '#5C4300', text: '#FFF1C2', tag: '#FFFBEB', tagText: '#4A3600' },
+  { background: '#420013', accent: '#8A0A30', text: '#FFD6E0', tag: '#FFF1F4', tagText: '#7A0024' },
+  { background: '#002800', accent: '#0A5C14', text: '#C9F7CD', tag: '#EFFFF0', tagText: '#0A4A10' },
+  { background: '#1B0063', accent: '#3D17B8', text: '#DDD3FF', tag: '#F6F3FF', tagText: '#2E0F94' },
+  { background: '#00263A', accent: '#005A85', text: '#C2EBFF', tag: '#EDF9FF', tagText: '#00456B' },
+  { background: '#3D1500', accent: '#8A3300', text: '#FFDCC7', tag: '#FFF4ED', tagText: '#702A00' },
+] as const satisfies readonly Tone[];
+
+/** Gives each candidate the same colour on the list and on their profile. It has no meaning. */
+export function toneOf(candidateId: string): Tone {
+  const sum = [...candidateId].reduce((total, letter) => total + letter.charCodeAt(0), 0);
+  return TONES[sum % TONES.length] ?? TONES[0];
+}
 
 /**
- * The brand violets are too dark for text or buttons on black, so actions use a lighter violet
- * of the same family. Every text colour has a contrast of at least 4.5:1 on its surface.
+ * Look: near-black page, borderless grey panels, very large light headings, pill buttons, and
+ * magenta only for the main action. Every text colour has a contrast of at least 4.5:1.
  */
 export const theme = createTheme({
   palette: {
     mode: 'dark',
-    primary: { main: LILAC, contrastText: '#1A0B2E' },
-    success: { main: '#7FD8A4' },
-    warning: { main: '#F2C46D' },
-    error: { main: '#FF9A9A' },
-    background: { default: '#000000', paper: '#150C24' },
-    text: { primary: '#F4F0FA', secondary: '#B9AECB' },
-    divider: alpha(LILAC, 0.2),
+    primary: { main: '#F05CFF', contrastText: '#2B0033' },
+    success: { main: '#7BE88A' },
+    warning: { main: '#FFC94D' },
+    error: { main: '#FF8FA8' },
+    background: { default: INK, paper: SURFACE },
+    text: { primary: WHITE, secondary: '#B3B3B3' },
+    divider: CONTROL,
   },
-  shape: { borderRadius: 10 },
+  shape: { borderRadius: 8 },
   typography: {
-    fontFamily: 'Roboto, system-ui, sans-serif',
-    h1: { fontSize: '1.75rem', fontWeight: 700 },
-    h2: { fontSize: '1.125rem', fontWeight: 700 },
-    button: { textTransform: 'none', fontWeight: 700 },
+    fontFamily: "'Figtree Variable', system-ui, sans-serif",
+    h1: {
+      fontSize: 'clamp(2.75rem, 7vw, 5rem)',
+      fontWeight: 400,
+      lineHeight: 1.05,
+      letterSpacing: '-0.02em',
+    },
+    h2: { fontSize: '1.625rem', fontWeight: 400, letterSpacing: '-0.01em' },
+    h3: { fontSize: '1.75rem', fontWeight: 400, lineHeight: 1.15 },
+    button: { textTransform: 'none', fontWeight: 600 },
   },
   components: {
     MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
+    MuiButton: {
+      defaultProps: { disableElevation: true },
+      styleOverrides: {
+        root: { borderRadius: 999, paddingInline: 18, flexShrink: 0 },
+        // Secondary actions are grey pills, so magenta always marks the main one.
+        outlined: {
+          border: 0,
+          color: WHITE,
+          backgroundColor: CONTROL,
+          '&:hover': { backgroundColor: CONTROL_HOVER },
+        },
+      },
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: { backgroundColor: SURFACE },
+        notchedOutline: { borderColor: '#6B6B6B' },
+      },
+    },
   },
 });

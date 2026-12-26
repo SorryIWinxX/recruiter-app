@@ -23,10 +23,10 @@ export function OpeningsSection({ candidate, openings }: Properties) {
             <Box
               component="li"
               key={opening.id}
-              sx={{ display: 'flex', alignItems: 'center', gap: 2, py: 1.5 }}
+              sx={{ display: 'flex', alignItems: 'center', gap: 2, py: 2 }}
             >
               <Box sx={{ flex: 1 }}>
-                <Typography sx={{ fontWeight: 500 }}>{opening.title}</Typography>
+                <Typography sx={{ fontWeight: 500, fontSize: '1.125rem' }}>{opening.title}</Typography>
                 <Typography variant="body2" color="textSecondary">
                   {opening.client.name}
                 </Typography>
@@ -47,11 +47,11 @@ export function OpeningsSection({ candidate, openings }: Properties) {
               )}
               {blockingId !== undefined && (
                 <Button
+                  variant="outlined"
                   aria-label={`Show the application that blocks ${opening.title}`}
                   onClick={() => {
                     goToApplication(blockingId);
                   }}
-                  sx={{ flexShrink: 0 }}
                 >
                   Show it
                 </Button>

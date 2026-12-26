@@ -95,7 +95,7 @@ withdrawn applications.
 ## How I used AI
 
 I used Claude Code (Claude Opus) for the plan, the code, the tests and a first draft of this
-README. I chose the stack and the colours, and gave it the conventions of a React project I
+README. I chose the stack and the visual style, and gave it the conventions of a React project I
 work on, which it turned into `AGENTS.md`. I reviewed the plan before any code was written, and
 asked for MySQL instead of the PostgreSQL it proposed. That changed the design: MySQL has no
 partial indexes, hence the generated column.
